@@ -1,12 +1,12 @@
 language: hindi                    # hindi | english
 gemini_model: gemini-3.8-flash
 fallback_model: gemini-3.6-flash
-target_minutes: 7
+target_minutes: 5
 scenes: 10
-shots_per_scene: 9                 # a new shot every ~5 seconds
+shots_per_scene: 8                 # a new shot every ~5 seconds
 scenes_per_call: 4
 words_per_minute: 165
-privacy: public
+privacy: private
 
 # ---- character voices (the narrator and every character get their own sound) ----
 # Edge TTS has 2 base voices per language, so extra variety comes from pitch, speed and an optional echo effect.
@@ -39,7 +39,7 @@ talk_motion: 1.0                   # how much the speaker's picture bobs while t
 narrator_motion: 0.35              # same, for narrator-only shots
 
 video: {width: 1280, height: 720, fps: 24}
-crossfade: 0.5
+crossfade: 0.3
 
 captions: true
 caption_font: assets/fonts/FreeSansBold.ttf
@@ -66,3 +66,11 @@ image_style: >
   high-quality 3D animated Indian mythology film, Pixar-like stylized characters with expressive faces,
   divine golden glow, rich saturated colors, dramatic cinematic lighting, beautiful temple architecture and nature,
   16:9, no text, no watermark
+# ---- real animation + growth features ----
+ai_video_clips: 10                 # real AI video clips per episode (hook, scene openings, climax). 0 = off. Uses Pollinations credits (about 0.025 each)
+video_model: ltx-2
+video_clip_seconds: 5
+caption_highlight: true            # the spoken word lights up in the caption
+transitions: true                  # varied scene transitions
+make_short: true                   # also upload a vertical Short teaser that links to the full story
+short_seconds: 52

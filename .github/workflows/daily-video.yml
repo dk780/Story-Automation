@@ -1,8 +1,8 @@
 name: daily-story-video
 on:
   schedule:
-    - cron: "30 3 * * *"   # 09:00 IST
-    - cron: "30 9 * * *"   # 15:00 IST: automatic retry; does nothing if today's video is already uploaded
+    - cron: "30 3 * * 1,3,5,6"   # 09:00 IST on Mon, Wed, Fri, Sat
+    - cron: "30 9 * * 1,3,5,6"   # 15:00 IST: automatic retry; does nothing if today's video is already uploaded
   workflow_dispatch:
     inputs:
       force:

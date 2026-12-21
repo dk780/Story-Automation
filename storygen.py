@@ -99,13 +99,15 @@ Yashoda: Is that so? Then open your mouth, Kanha.""",
 }
 
 
-def make_outline(cfg, category, topic):
+def make_outline(cfg, category, topic, style=None):
     ARCH = " / ".join(ARCHETYPES)
     n = cfg["scenes"]
     prompt = f"""You are a celebrated storyteller and screenwriter of devotional animated films: the emotional warmth of Amar Chitra Katha meets a Pixar short. Plan a {cfg['target_minutes']}-minute narrated animated video that people will love, watch to the end and share.
 Category (deity): {category}
 Story: {topic or 'choose a beloved, well-known story of this deity from the Puranas or epics'}
 Narration language: {LANG[cfg['language']]}
+
+Telling style for THIS video (so that videos never feel templated): {style or 'warm and engaging'}.
 
 Source fidelity: follow the traditional scriptures and puranas (Bhagavata Purana, Shiva Purana, Valmiki Ramayana, Devi Mahatmya, Mahabharata). Never invent miracles that contradict the tradition; small emotional and dialogue details are welcome. Show every deity with deep reverence, never mocking.
 
@@ -179,7 +181,7 @@ SCREENPLAY CRAFT (this is what makes people love it):
 - End each scene on its end-of-scene hook (except the last scene), so viewers want the next scene.
 - Natural, melodic, spoken language, simple words; traditional words ("प्रभु", "मैया", "हे नारायण") only where they fit; do not mix English words into Hindi.
 - Faithful to the scriptures; reverent toward every deity.
-{'- The very first shot is a powerful hook that makes people keep watching.' if first else ''}{'- The last shots: the moral in one warm line, then a short devotional blessing naming the deity (for example "जय श्री कृष्ण"), then a friendly request to like, share and subscribe for more divine stories.' if last else ''}
+{'- The very first shot is a powerful hook that makes people keep watching.' if first else ''}{'- The last shots: the moral in one warm line, then one fresh sentence on how this lesson helps in our daily life today (your own reflection), then a short devotional blessing naming the deity (for example "जय श्री कृष्ण"), then a friendly request to like, share and subscribe for more divine stories.' if last else ''}
 - image_prompt: an English, cinematic description of what the viewer SEES (subject, action, setting, light, camera angle). For a dialogue shot show THAT character in a medium or close shot, face clearly visible, with a clear emotion. Give a NEW image_prompt only when the picture should change, roughly every second shot; use null when the previous picture still fits (the video then keeps the picture with a new camera move). The first shot of every scene MUST have an image_prompt. Name the characters in the picture by their English names. Never include text or letters in the picture.
 
 {SAMPLE[cfg['language']]}
