@@ -41,7 +41,7 @@ jobs:
           path: ~/.cache/huggingface
           key: hf-depth-v1
       - name: Make and upload the video
-        run: python main.py ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+        run: python -u main.py ${{ github.event.inputs.force == 'true' && '--force' || '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
