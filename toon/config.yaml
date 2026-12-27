@@ -1,4 +1,4 @@
-channel_name: "हमारे चैनल"          # the hosts say: "और <channel_name> को सब्सक्राइब करना मत भूलना". Put your real channel name here, in Hindi
+channel_name: "Animation ki  Duniya"          # the hosts say: "और <channel_name> को सब्सक्राइब करना मत भूलना". Put your real channel name here, in Hindi
 gemini_model: gemini-3.8-flash
 fallback_model: gemini-3.6-flash
 privacy: private                   # switch to public once you have reviewed a few episodes
