@@ -23,7 +23,7 @@ FFMPEG = _find_ffmpeg()
 def run(cmd):
     cmd = [FFMPEG if c == "ffmpeg" else c for c in cmd]
     try:
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     except subprocess.CalledProcessError as e:
         print("ffmpeg failed:", e.stderr.decode(errors="replace")[-1500:])
         raise
@@ -35,7 +35,7 @@ def duration(path):
         out = subprocess.run([probe, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                              capture_output=True, text=True, check=True).stdout
         return float(out.strip())
-    err = subprocess.run([FFMPEG, "-i", str(path)], capture_output=True, text=True).stderr
+    err = subprocess.run([FFMPEG, "-i", str(path)], capture_output=True, text=True, stdin=subprocess.DEVNULL).stderr
     h, m, s = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.?\d*)", err).groups()
     return int(h) * 3600 + int(m) * 60 + float(s)
 
@@ -93,7 +93,7 @@ def caption_image(text, cfg, speaker=None, color=None, title=None, hl=None):
     box_h = lh * len(lines) + 26
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    x0, y0 = (w - box_w) // 2, h - box_h - 46
+    x0, y0 = (w - box_w) // 2, h - box_h - 46 - int(cfg.get("caption_lift", 0))
     d.rounded_rectangle([x0, y0, x0 + box_w, y0 + box_h], radius=16, fill=(0, 0, 0, 160),
                         outline=(color or (255, 255, 255)) + (230,) if speaker else None, width=3 if speaker else 0)
     for li, ln in enumerate(lines):
@@ -174,7 +174,7 @@ def _cam(kind, e):
 def envelope(audio_path, fps, frames):
     """loudness of the voice per video frame (0..1), used to make the speaker bob while talking"""
     raw = subprocess.run([FFMPEG, "-v", "error", "-i", str(audio_path), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"],
-                         capture_output=True).stdout
+                         capture_output=True, stdin=subprocess.DEVNULL).stdout
     x = np.frombuffer(raw, dtype=np.float32)
     hop = max(int(8000 / fps), 1)
     n = len(x) // hop

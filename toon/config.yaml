@@ -1,0 +1,39 @@
+channel_name: "हमारे चैनल"          # the hosts say: "और <channel_name> को सब्सक्राइब करना मत भूलना". Put your real channel name here, in Hindi
+gemini_model: gemini-3.8-flash
+fallback_model: gemini-3.6-flash
+privacy: private                   # switch to public once you have reviewed a few episodes
+
+target_minutes: 5.5
+scenes: 12                         # story scenes; an intro and the like/subscribe/comment ending are added automatically
+shots_per_scene: 7                 # a new line / camera angle about every 3.8 seconds
+shot_seconds: 3.8
+words_per_minute: 150
+scenes_per_call: 4                 # Gemini requests per episode = 1 + scenes / scenes_per_call
+
+video: {width: 720, height: 1280, fps: 24}    # vertical 9:16, like the reference. Plays as a normal video; the first 52 s are also cut as a Short
+captions: true                     # Hindi captions with the spoken word highlighted (needs Devanagari text shaping on the machine)
+caption_font: toon/assets/fonts/FreeSansBold.ttf
+caption_size: 40
+caption_lift: 210                  # keeps captions above the YouTube buttons
+name_tags: true
+thumbnail_font: toon/assets/fonts/FreeSansBold.ttf
+
+music_volume: 0.2
+music_by_type: {mythology: devotional_calm, panchatantra: adventure_light, facts: adventure_light, news: adventure_light, business: adventure_light, history: epic_tense}
+make_short: true
+short_seconds: 52
+
+# character voices (Microsoft Edge neural voices, free). Variety comes from pitch, speed and an echo/chorus effect.
+voices:
+  narrator:  {voice: hi-IN-MadhurNeural, rate: "+10%", pitch: "-2Hz"}
+  boy:       {voice: hi-IN-MadhurNeural, rate: "+18%", pitch: "+26Hz"}
+  girl:      {voice: hi-IN-SwaraNeural,  rate: "+20%", pitch: "+30Hz"}
+  man:       {voice: hi-IN-MadhurNeural, rate: "+6%",  pitch: "+0Hz"}
+  woman:     {voice: hi-IN-SwaraNeural,  rate: "+10%", pitch: "+0Hz"}
+  elder:     {voice: hi-IN-MadhurNeural, rate: "-2%",  pitch: "-16Hz"}
+  grandma:   {voice: hi-IN-SwaraNeural,  rate: "+2%",  pitch: "-8Hz"}
+  villain:   {voice: hi-IN-MadhurNeural, rate: "-2%",  pitch: "-30Hz", fx: "aecho=0.8:0.6:45:0.35"}
+  god:       {voice: hi-IN-MadhurNeural, rate: "+4%",  pitch: "-10Hz", fx: "aecho=0.8:0.7:110:0.3"}
+  goddess:   {voice: hi-IN-SwaraNeural,  rate: "+2%",  pitch: "-4Hz",  fx: "aecho=0.8:0.7:100:0.3"}
+  animal:    {voice: hi-IN-SwaraNeural,  rate: "+24%", pitch: "+24Hz", fx: "chorus=0.6:0.9:50:0.4:0.25:2"}
+  animal_big: {voice: hi-IN-MadhurNeural, rate: "+0%", pitch: "-24Hz"}
